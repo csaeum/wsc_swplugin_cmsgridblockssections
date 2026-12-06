@@ -1,0 +1,82 @@
+{% block sw_cms_section_config__settings %}
+{% parent() %}
+
+{# WSC Grid Section Konfiguration – nur bei unseren Section-Typen sichtbar #}
+<div
+    v-if="isWscGridSection"
+    class="wsc-cms-section-config__grid"
+>
+    <h3 class="wsc-cms-section-config__grid-headline">
+        {{ $tc('wsc.cms.config.gridHeadline') }}
+    </h3>
+
+    {# Vorlage (Preset) Buttons #}
+    <div class="wsc-cms-section-config__presets">
+        <p class="wsc-cms-section-config__presets-label">
+            {{ $tc('wsc.cms.config.presets') }}
+        </p>
+        <div class="wsc-cms-section-config__presets-list">
+            <mt-button
+                v-for="preset in wscPresets"
+                :key="preset.label"
+                size="small"
+                :variant="wscActivePresetLabel === preset.label ? 'primary' : 'ghost'"
+                @click="applyPreset(preset)"
+            >
+                {{ preset.label }}
+            </mt-button>
+        </div>
+    </div>
+
+    {# Zeilen-Einstellungen #}
+    <div class="wsc-cms-section-config__row-settings">
+        <mt-text-field
+            :model-value="getRowConfig('rowGutter')"
+            :label="$tc('wsc.cms.config.rowGutter')"
+            :placeholder="'g-0'"
+            @update:model-value="setRowConfig('rowGutter', $event)"
+        />
+        <mt-text-field
+            :model-value="getRowConfig('rowAlign')"
+            :label="$tc('wsc.cms.config.rowAlign')"
+            :placeholder="'align-items-start'"
+            @update:model-value="setRowConfig('rowAlign', $event)"
+        />
+        <mt-text-field
+            :model-value="getRowConfig('rowJustify')"
+            :label="$tc('wsc.cms.config.rowJustify')"
+            :placeholder="'justify-content-start'"
+            @update:model-value="setRowConfig('rowJustify', $event)"
+        />
+    </div>
+
+    {# Pro-Spalte Konfiguration #}
+    <div
+        v-for="colIndex in wscColumnIndexes"
+        :key="colIndex"
+        class="wsc-cms-section-config__col-settings"
+    >
+        <p class="wsc-cms-section-config__col-label">
+            {{ $tc('wsc.cms.config.colLabel', colIndex) }}
+        </p>
+        <mt-text-field
+            :model-value="getColConfig(colIndex, 'Width')"
+            :label="$tc('wsc.cms.config.colWidth')"
+            :placeholder="'col-12 col-md-6'"
+            @update:model-value="setColConfig(colIndex, 'Width', $event)"
+        />
+        <mt-text-field
+            :model-value="getColConfig(colIndex, 'Visibility')"
+            :label="$tc('wsc.cms.config.colVisibility')"
+            :placeholder="'d-none d-md-flex'"
+            @update:model-value="setColConfig(colIndex, 'Visibility', $event)"
+        />
+        <mt-text-field
+            :model-value="getColConfig(colIndex, 'Order')"
+            :label="$tc('wsc.cms.config.colOrder')"
+            :placeholder="'order-md-2'"
+            @update:model-value="setColConfig(colIndex, 'Order', $event)"
+        />
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+/* Container: exakt wie Elysium – macht den Grid zum Flex mit Wrap */
+.sw-cms-stage-section-selection {
+    height: auto !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: flex-start !important;
+}
+
+/* Äußerer Button-Wrapper (kursiver Zeiger, zentrierter Text) */
+.wsc-cms-stage-section-selection__option {
+    cursor: pointer;
+    text-align: center;
+    color: #52667a;
+    font-size: 14px;
+}
+
+/* Innere Vorschau – zeigt N Spalten als Flex-Row */
+.wsc-cms-stage-section-selection__preview-inner {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+    box-sizing: border-box;
+}
+
+/* Einzelne Spalten-Indikatoren */
+.wsc-cms-stage-section-selection__preview-col {
+    flex: 1;
+    border: 1px dashed #c0c7cf;
+    border-radius: 2px;
+}

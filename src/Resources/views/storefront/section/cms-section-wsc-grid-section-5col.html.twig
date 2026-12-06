@@ -1,0 +1,35 @@
+{% block page_content_section_wsc_grid_5col %}
+    {# ludtwig-ignore twig-hash-key-no-quotes #}
+    {# Hinweis: Bootstrap hat kein natives col-* für 5 Spalten.
+       Empfehlung: rowJustify auf "row-cols-1 row-cols-md-3 row-cols-lg-5" setzen
+       und colXWidth auf "col" belassen (Bootstrap row-cols Ansatz). #}
+    {% set layout = section.sizingMode ? section.sizingMode|replace({'_': '-'}) : 'container' %}
+    {% set rowGutter = section.config.rowGutter is defined and section.config.rowGutter ? section.config.rowGutter.value : 'g-0' %}
+    {% set rowAlign = section.config.rowAlign is defined and section.config.rowAlign ? section.config.rowAlign.value : '' %}
+    {% set rowJustify = section.config.rowJustify is defined and section.config.rowJustify ? section.config.rowJustify.value : '' %}
+
+    <section class="cms-section-wsc-grid cms-section-wsc-grid-section-5col {{ layout }}">
+        <div class="row {{ rowGutter }} {{ rowAlign }} {{ rowJustify }}">
+
+            {% for colIndex in 1..5 %}
+                {% set colPosition = 'col' ~ colIndex %}
+                {% set colWidthKey = 'col' ~ colIndex ~ 'Width' %}
+                {% set colVisibilityKey = 'col' ~ colIndex ~ 'Visibility' %}
+                {% set colOrderKey = 'col' ~ colIndex ~ 'Order' %}
+                {% set colWidth = attribute(section.config, colWidthKey) is defined ? attribute(section.config, colWidthKey).value : 'col' %}
+                {% set colVisibility = attribute(section.config, colVisibilityKey) is defined ? attribute(section.config, colVisibilityKey).value : '' %}
+                {% set colOrder = attribute(section.config, colOrderKey) is defined ? attribute(section.config, colOrderKey).value : '' %}
+                {% set colBlocks = section.blocks.filterBySectionPosition(colPosition) %}
+
+                <div class="{{ colWidth }} {{ colVisibility }} {{ colOrder }}">
+                    {% for block in colBlocks %}
+                        {% block section_wsc_grid_5col_block %}
+                            {% sw_include '@Storefront/storefront/section/cms-section-block-container.html.twig' %}
+                        {% endblock %}
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+        </div>
+    </section>
+{% endblock %}

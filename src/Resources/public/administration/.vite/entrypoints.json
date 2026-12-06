@@ -1,0 +1,25 @@
+{
+  "base": "/bundles/wscswplugincmsgridblockssections/administration/",
+  "entryPoints": {
+    "w-s-c-s-w-plugin-cms-grid-blocks-sections": {
+      "css": [
+        "/bundles/wscswplugincmsgridblockssections/administration/assets/w-s-c-s-w-plugin-cms-grid-blocks-sections-gIHEzrHP.css"
+      ],
+      "dynamic": [],
+      "js": [
+        "/bundles/wscswplugincmsgridblockssections/administration/assets/w-s-c-s-w-plugin-cms-grid-blocks-sections-C0Y3JSvX.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}

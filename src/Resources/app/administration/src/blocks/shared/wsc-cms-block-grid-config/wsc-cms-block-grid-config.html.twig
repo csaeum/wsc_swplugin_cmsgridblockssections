@@ -1,0 +1,73 @@
+{% block wsc_cms_block_grid_config %}
+<div class="wsc-cms-block-grid-config">
+
+    {# Vorlage (Preset) Buttons #}
+    <div class="wsc-cms-block-grid-config__presets">
+        <p class="wsc-cms-block-grid-config__presets-label">
+            {{ $tc('wsc.cms.config.presets') }}
+        </p>
+        <div class="wsc-cms-block-grid-config__presets-list">
+            <mt-button
+                v-for="preset in presets"
+                :key="preset.label"
+                size="small"
+                variant="ghost"
+                @click="applyPreset(preset)"
+            >
+                {{ preset.label }}
+            </mt-button>
+        </div>
+    </div>
+
+    {# Zeilen-Einstellungen #}
+    <div class="wsc-cms-block-grid-config__row-settings">
+        <mt-text-field
+            :model-value="getConfig('rowGutter')"
+            :label="$tc('wsc.cms.config.rowGutter')"
+            placeholder="g-0"
+            @update:model-value="setConfig('rowGutter', $event)"
+        />
+        <mt-text-field
+            :model-value="getConfig('rowAlign')"
+            :label="$tc('wsc.cms.config.rowAlign')"
+            placeholder="align-items-start"
+            @update:model-value="setConfig('rowAlign', $event)"
+        />
+        <mt-text-field
+            :model-value="getConfig('rowJustify')"
+            :label="$tc('wsc.cms.config.rowJustify')"
+            placeholder="justify-content-start"
+            @update:model-value="setConfig('rowJustify', $event)"
+        />
+    </div>
+
+    {# Pro-Spalte Konfiguration #}
+    <div
+        v-for="colIndex in columnIndexes"
+        :key="colIndex"
+        class="wsc-cms-block-grid-config__col-settings"
+    >
+        <p class="wsc-cms-block-grid-config__col-label">
+            {{ $tc('wsc.cms.config.colLabel', colIndex) }}
+        </p>
+        <mt-text-field
+            :model-value="getConfig('col' + colIndex + 'Width')"
+            :label="$tc('wsc.cms.config.colWidth')"
+            placeholder="col-12 col-md-6"
+            @update:model-value="setConfig('col' + colIndex + 'Width', $event)"
+        />
+        <mt-text-field
+            :model-value="getConfig('col' + colIndex + 'Visibility')"
+            :label="$tc('wsc.cms.config.colVisibility')"
+            placeholder="d-none d-md-flex"
+            @update:model-value="setConfig('col' + colIndex + 'Visibility', $event)"
+        />
+        <mt-text-field
+            :model-value="getConfig('col' + colIndex + 'Order')"
+            :label="$tc('wsc.cms.config.colOrder')"
+            placeholder="order-md-2"
+            @update:model-value="setConfig('col' + colIndex + 'Order', $event)"
+        />
+    </div>
+</div>
+{% endblock %}

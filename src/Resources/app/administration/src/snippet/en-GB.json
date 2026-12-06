@@ -1,0 +1,64 @@
+{
+    "apps": {
+        "sw-cms": {
+            "detail": {
+                "label": {
+                    "blockCategory": {
+                        "wsc-grid": "WSC Grid Blocks"
+                    }
+                }
+            }
+        }
+    },
+    "wsc": {
+        "cms": {
+            "sections": {
+                "headline": "WSC Grid Sections",
+                "columns": "Columns",
+                "grid2col": {
+                    "label": "WSC 2 Columns"
+                },
+                "grid3col": {
+                    "label": "WSC 3 Columns"
+                },
+                "grid4col": {
+                    "label": "WSC 4 Columns"
+                },
+                "grid5col": {
+                    "label": "WSC 5 Columns"
+                },
+                "grid6col": {
+                    "label": "WSC 6 Columns"
+                }
+            },
+            "blocks": {
+                "grid2col": {
+                    "label": "WSC Grid 2 Columns"
+                },
+                "grid3col": {
+                    "label": "WSC Grid 3 Columns"
+                },
+                "grid4col": {
+                    "label": "WSC Grid 4 Columns"
+                },
+                "grid5col": {
+                    "label": "WSC Grid 5 Columns"
+                },
+                "grid6col": {
+                    "label": "WSC Grid 6 Columns"
+                }
+            },
+            "config": {
+                "gridHeadline": "WSC Grid Configuration",
+                "presets": "Column Presets",
+                "colLabel": "Column {n}",
+                "colWidth": "Width (Bootstrap classes)",
+                "colVisibility": "Visibility (Bootstrap classes)",
+                "colOrder": "Order (Bootstrap classes)",
+                "rowGutter": "Gutter (e.g. g-3)",
+                "rowAlign": "Vertical alignment (e.g. align-items-center)",
+                "rowJustify": "Horizontal / row-cols (e.g. justify-content-start)"
+            }
+        }
+    }
+}

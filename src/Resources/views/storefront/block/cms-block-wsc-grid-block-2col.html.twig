@@ -1,0 +1,24 @@
+{% block block_wsc_grid_block_2col %}
+    {# col-12-Wrapper damit unsere eigene Row korrekt im Block-Container sitzt #}
+    <div class="col-12 wsc-cms-block-grid-block-2col">
+        <div class="row {{ block.config.rowGutter.value|default('') }} {{ block.config.rowAlign.value|default('') }} {{ block.config.rowJustify.value|default('') }}">
+
+            {% block block_wsc_grid_2col_col1 %}
+                {% set element = block.slots.getSlot('col1') %}
+                <div class="{{ block.config.col1Width.value|default('col-12 col-md-6') }} {{ block.config.col1Visibility.value|default('') }} {{ block.config.col1Order.value|default('') }}"
+                     data-cms-element-id="{{ element.id }}">
+                    {% sw_include '@Storefront/storefront/element/cms-element-' ~ element.type ~ '.html.twig' ignore missing %}
+                </div>
+            {% endblock %}
+
+            {% block block_wsc_grid_2col_col2 %}
+                {% set element = block.slots.getSlot('col2') %}
+                <div class="{{ block.config.col2Width.value|default('col-12 col-md-6') }} {{ block.config.col2Visibility.value|default('') }} {{ block.config.col2Order.value|default('') }}"
+                     data-cms-element-id="{{ element.id }}">
+                    {% sw_include '@Storefront/storefront/element/cms-element-' ~ element.type ~ '.html.twig' ignore missing %}
+                </div>
+            {% endblock %}
+
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% block block_wsc_grid_block_5col %}
+    {# Hinweis: Für 5 Spalten rowJustify auf "row-cols-1 row-cols-md-3 row-cols-lg-5" setzen
+       und colXWidth auf "col" belassen (Bootstrap row-cols Ansatz). #}
+    <div class="col-12 wsc-cms-block-grid-block-5col">
+        <div class="row {{ block.config.rowGutter.value|default('') }} {{ block.config.rowAlign.value|default('') }} {{ block.config.rowJustify.value|default('') }}">
+
+            {% block block_wsc_grid_5col_col1 %}
+                {% set element = block.slots.getSlot('col1') %}
+                <div class="{{ block.config.col1Width.value|default('col') }} {{ block.config.col1Visibility.value|default('') }} {{ block.config.col1Order.value|default('') }}"
+                     data-cms-element-id="{{ element.id }}">
+                    {% sw_include '@Storefront/storefront/element/cms-element-' ~ element.type ~ '.html.twig' ignore missing %}
+                </div>
+            {% endblock %}
+
+            {% block block_wsc_grid_5col_col2 %}
+                {% set element = block.slots.getSlot('col2') %}
+                <div class="{{ block.config.col2Width.value|default('col') }} {{ block.config.col2Visibility.value|default('') }} {{ block.config.col2Order.value|default('') }}"
+                     data-cms-element-id="{{ element.id }}">
+                    {% sw_include '@Storefront/storefront/element/cms-element-' ~ element.type ~ '.html.twig' ignore missing %}
+                </div>
+            {% endblock %}
+
+            {% block block_wsc_grid_5col_col3 %}
+                {% set element = block.slots.getSlot('col3') %}
+                <div class="{{ block.config.col3Width.value|default('col') }} {{ block.config.col3Visibility.value|default('') }} {{ block.config.col3Order.value|default('') }}"
+                     data-cms-element-id="{{ element.id }}">
+                    {% sw_include '@Storefront/storefront/element/cms-element-' ~ element.type ~ '.html.twig' ignore missing %}
+                </div>
+            {% endblock %}
+
+            {% block block_wsc_grid_5col_col4 %}
+                {% set element = block.slots.getSlot('col4') %}
+                <div class="{{ block.config.col4Width.value|default('col') }} {{ block.config.col4Visibility.value|default('') }} {{ block.config.col4Order.value|default('') }}"
+                     data-cms-element-id="{{ element.id }}">
+                    {% sw_include '@Storefront/storefront/element/cms-element-' ~ element.type ~ '.html.twig' ignore missing %}
+                </div>
+            {% endblock %}
+
+            {% block block_wsc_grid_5col_col5 %}
+                {% set element = block.slots.getSlot('col5') %}
+                <div class="{{ block.config.col5Width.value|default('col') }} {{ block.config.col5Visibility.value|default('') }} {{ block.config.col5Order.value|default('') }}"
+                     data-cms-element-id="{{ element.id }}">
+                    {% sw_include '@Storefront/storefront/element/cms-element-' ~ element.type ~ '.html.twig' ignore missing %}
+                </div>
+            {% endblock %}
+
+        </div>
+    </div>
+{% endblock %}

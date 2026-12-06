@@ -1,0 +1,169 @@
+{% block sw_cms_section_content %}
+{# WSC Grid Section: N Spalten nebeneinander #}
+<div
+    v-if="isWscGridSection && (!isCollapsed || !isVisible)"
+    class="sw-cms-section__wsc-grid-wrapper"
+>
+    <div class="sw-cms-section__wsc-grid-row" :style="wscRowStyle()">
+        <div
+            v-for="col in wscGridColumns"
+            :key="col.position"
+            class="sw-cms-section__wsc-grid-col sw-cms-section__content"
+            :class="{ 'is--empty': col.blocks.length === 0 }"
+            :style="wscColFlexStyle(col.position)"
+        >
+            <div class="sw-cms-section__wsc-grid-col-label">
+                {{ col.position }}
+            </div>
+
+            <template v-if="col.blocks.length === 0">
+                <div
+                    v-droppable="{ dragGroup: 'cms-stage', data: getDropData(0, col.position) }"
+                    class="sw-cms-section__empty-stage"
+                    role="button"
+                    tabindex="0"
+                    @click="openBlockBar"
+                    @keydown.enter="openBlockBar"
+                >
+                    <mt-icon
+                        name="regular-plus-circle"
+                        size="24"
+                    />
+                    <p>{{ $tc('sw-cms.detail.label.addBlocks') }}</p>
+                </div>
+            </template>
+
+            <template v-else>
+                <sw-cms-stage-add-block
+                    v-if="isSystemDefaultLanguage && !disabled"
+                    :key="col.position + '-0'"
+                    v-droppable="{ dragGroup: 'cms-stage', data: getDropData(0, col.position) }"
+                    @stage-block-add="onAddSectionBlock"
+                />
+
+                <template
+                    v-for="(block, index) in col.blocks"
+                    :key="block.id"
+                >
+                    <sw-cms-block
+                        class="sw-cms-stage-block"
+                        :block="block"
+                        :disabled="disabled || undefined"
+                        :active="selectedBlock !== null && selectedBlock.id === block.id"
+                        :has-errors="hasBlockErrors(block)"
+                        @block-overlay-click="onBlockSelection(block)"
+                    >
+                        <component
+                            :is="getBlockComponent(block.type)"
+                            :block="block"
+                        >
+                            <template
+                                v-for="el in block.slots"
+                                :key="el.id"
+                                #[el.slot]
+                            >
+                                <sw-cms-slot
+                                    :element="el"
+                                    :disabled="disabled || undefined"
+                                    :active="selectedBlock !== null && selectedBlock.id === block.id"
+                                />
+                            </template>
+                        </component>
+                    </sw-cms-block>
+
+                    <sw-cms-stage-add-block
+                        v-if="isSystemDefaultLanguage && !disabled"
+                        :key="col.position + '-' + (index + 1)"
+                        v-droppable="{ dragGroup: 'cms-stage', data: getDropData(block.position + 1, col.position) }"
+                        @stage-block-add="onAddSectionBlock"
+                    />
+                </template>
+            </template>
+        </div>
+    </div>
+</div>
+
+{# Standard-Layout: Vollbreite (default) und Sidebar #}
+<div
+    v-if="!isWscGridSection && (!isCollapsed || !isVisible)"
+    class="sw-cms-section__content"
+    :class="sectionContentClasses"
+>
+    <template v-if="mainContentEmpty">
+        {% block sw_cms_section_content_block_empty %}
+        <div
+            v-droppable="{ dragGroup: 'cms-stage', data: getDropData(blockCount, 'main') }"
+            class="sw-cms-section__empty-stage"
+            role="button"
+            tabindex="0"
+            @click="openBlockBar"
+            @keydown.enter="openBlockBar"
+        >
+            <mt-icon
+                name="regular-plus-circle"
+                size="24"
+            />
+            <p>{{ $tc('sw-cms.detail.label.addBlocks') }}</p>
+        </div>
+        {% endblock %}
+    </template>
+
+    <template v-else>
+
+        {% block sw_cms_section_content_add_first_block %}
+        <sw-cms-stage-add-block
+            v-if="isSystemDefaultLanguage && !disabled"
+            :key="0"
+            v-droppable="{ dragGroup: 'cms-stage', data: getDropData(0) }"
+            @stage-block-add="onAddSectionBlock"
+        />
+        {% endblock %}
+
+        <template
+            v-for="(block, index) in mainContentBlocks"
+            :key="block.id"
+        >
+            {% block sw_cms_section_content_block %}
+            <sw-cms-block
+                class="sw-cms-stage-block"
+                :block="block"
+                :disabled="disabled || undefined"
+                :active="selectedBlock !== null && selectedBlock.id === block.id"
+                :has-errors="hasBlockErrors(block)"
+                @block-overlay-click="onBlockSelection(block)"
+            >
+                {% block sw_cms_section_content_block_component %}
+                <component
+                    :is="getBlockComponent(block.type)"
+                    :block="block"
+                >
+                    {% block sw_cms_section_content_block_component_slot %}
+                    <template
+                        v-for="el in block.slots"
+                        :key="el.id"
+                        #[el.slot]
+                    >
+                        <sw-cms-slot
+                            :element="el"
+                            :disabled="disabled || undefined"
+                            :active="selectedBlock !== null && selectedBlock.id === block.id"
+                        />
+                    </template>
+                    {% endblock %}
+                </component>
+                {% endblock %}
+            </sw-cms-block>
+            {% endblock %}
+
+            {% block sw_cms_section_add_content_block %}
+            <sw-cms-stage-add-block
+                v-if="isSystemDefaultLanguage && !disabled"
+                :key="index + 1"
+                v-droppable="{ dragGroup: 'cms-stage', data: getDropData(block.position + 1) }"
+                @stage-block-add="onAddSectionBlock"
+            />
+            {% endblock %}
+        </template>
+    </template>
+</div>
+{% endblock %}

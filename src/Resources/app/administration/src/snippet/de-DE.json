@@ -1,0 +1,64 @@
+{
+    "apps": {
+        "sw-cms": {
+            "detail": {
+                "label": {
+                    "blockCategory": {
+                        "wsc-grid": "WSC Grid-Blöcke"
+                    }
+                }
+            }
+        }
+    },
+    "wsc": {
+        "cms": {
+            "sections": {
+                "headline": "WSC Grid-Sektionen",
+                "columns": "Spalten",
+                "grid2col": {
+                    "label": "WSC 2 Spalten"
+                },
+                "grid3col": {
+                    "label": "WSC 3 Spalten"
+                },
+                "grid4col": {
+                    "label": "WSC 4 Spalten"
+                },
+                "grid5col": {
+                    "label": "WSC 5 Spalten"
+                },
+                "grid6col": {
+                    "label": "WSC 6 Spalten"
+                }
+            },
+            "blocks": {
+                "grid2col": {
+                    "label": "WSC Grid 2 Spalten"
+                },
+                "grid3col": {
+                    "label": "WSC Grid 3 Spalten"
+                },
+                "grid4col": {
+                    "label": "WSC Grid 4 Spalten"
+                },
+                "grid5col": {
+                    "label": "WSC Grid 5 Spalten"
+                },
+                "grid6col": {
+                    "label": "WSC Grid 6 Spalten"
+                }
+            },
+            "config": {
+                "gridHeadline": "WSC Grid-Konfiguration",
+                "presets": "Spalten-Voreinstellungen",
+                "colLabel": "Spalte {n}",
+                "colWidth": "Breite (Bootstrap-Klassen)",
+                "colVisibility": "Sichtbarkeit (Bootstrap-Klassen)",
+                "colOrder": "Reihenfolge (Bootstrap-Klassen)",
+                "rowGutter": "Gutter (z.B. g-3)",
+                "rowAlign": "Vertikal ausrichten (z.B. align-items-center)",
+                "rowJustify": "Horizontal / row-cols (z.B. justify-content-start)"
+            }
+        }
+    }
+}

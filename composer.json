@@ -1,0 +1,37 @@
+{
+    "name": "wsc/wsc-sw-plugin-cms-grid-blocks-sections",
+    "description": "WSC | CMS Grid Blocks & Sections",
+    "type": "shopware-platform-plugin",
+    "version": "1.0.0",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "Christian Säum",
+            "email": "Christian.Saeum@Web-SEO-Consulting.eu"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "WSC\\WSCSWPluginCmsGridBlocksSections\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "WSC\\WSCSWPluginCmsGridBlocksSections\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "shopware-plugin-class": "WSC\\WSCSWPluginCmsGridBlocksSections\\WSCSWPluginCmsGridBlocksSections",
+        "label": {
+            "de-DE": "WSC | CMS Grid Blocks & Sections",
+            "en-GB": "WSC | CMS Grid Blocks & Sections"
+        },
+        "description": {
+            "de-DE": "Flexible CMS Grid-Layouts mit 2–6 Spalten für die Shopware Einkaufswelten.",
+            "en-GB": "Flexible CMS grid layouts with 2–6 columns for the Shopware Shopping Experience Builder."
+        }
+    },
+    "require": {
+        "shopware/core": "~6.7.0"
+}
+}

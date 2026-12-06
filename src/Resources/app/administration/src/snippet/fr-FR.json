@@ -1,0 +1,64 @@
+{
+    "apps": {
+        "sw-cms": {
+            "detail": {
+                "label": {
+                    "blockCategory": {
+                        "wsc-grid": "Blocs de grille WSC"
+                    }
+                }
+            }
+        }
+    },
+    "wsc": {
+        "cms": {
+            "sections": {
+                "headline": "WSC Sections en grille",
+                "columns": "Colonnes",
+                "grid2col": {
+                    "label": "WSC 2 colonnes"
+                },
+                "grid3col": {
+                    "label": "WSC 3 colonnes"
+                },
+                "grid4col": {
+                    "label": "WSC 4 colonnes"
+                },
+                "grid5col": {
+                    "label": "WSC 5 colonnes"
+                },
+                "grid6col": {
+                    "label": "WSC 6 colonnes"
+                }
+            },
+            "blocks": {
+                "grid2col": {
+                    "label": "WSC Grille 2 colonnes"
+                },
+                "grid3col": {
+                    "label": "WSC Grille 3 colonnes"
+                },
+                "grid4col": {
+                    "label": "WSC Grille 4 colonnes"
+                },
+                "grid5col": {
+                    "label": "WSC Grille 5 colonnes"
+                },
+                "grid6col": {
+                    "label": "WSC Grille 6 colonnes"
+                }
+            },
+            "config": {
+                "gridHeadline": "Configuration de la grille WSC",
+                "presets": "Préréglages des colonnes",
+                "colLabel": "Colonne {n}",
+                "colWidth": "Largeur (classes Bootstrap)",
+                "colVisibility": "Visibilité (classes Bootstrap)",
+                "colOrder": "Ordre (classes Bootstrap)",
+                "rowGutter": "Gouttière (ex. g-3)",
+                "rowAlign": "Alignement vertical (ex. align-items-center)",
+                "rowJustify": "Horizontal / row-cols (ex. justify-content-start)"
+            }
+        }
+    }
+}

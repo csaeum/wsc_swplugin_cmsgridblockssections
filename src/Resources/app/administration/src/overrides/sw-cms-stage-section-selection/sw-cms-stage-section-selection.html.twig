@@ -1,0 +1,26 @@
+{% block sw_cms_stage_section_selection__fullwidth %}
+    {% parent() %}
+
+    {% block wsc_cms_stage_section_selection_grid %}
+        <div
+            v-for="item in wscSectionTypes"
+            :key="item.type"
+            class="wsc-cms-stage-section-selection__option"
+            role="button"
+            tabindex="0"
+            @click="selectSection(item.type)"
+            @keydown.enter="selectSection(item.type)"
+        >
+            <div class="sw-cms-stage-section-selection__default-preview">
+                <div class="wsc-cms-stage-section-selection__preview-inner">
+                    <div
+                        v-for="i in item.cols"
+                        :key="i"
+                        class="wsc-cms-stage-section-selection__preview-col"
+                    ></div>
+                </div>
+            </div>
+            {{ item.cols }} {{ $tc('wsc.cms.sections.columns') }}
+        </div>
+    {% endblock %}
+{% endblock %}
